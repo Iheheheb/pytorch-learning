@@ -13,7 +13,7 @@ This is a personal learning repository. I code along with the course, add my own
 - [x] Chapter 1: PyTorch workflow (datasets, model, training loop, saving)
 - [x] Chapter 2: Neural network classification (binary and multiclass, non-linearity)
 - [x] Chapter 3: Computer vision (CNNs, TorchVision)
-- [ ] Chapter 4: Custom datasets (data augmentation, overfitting)
+- [x] Chapter 4: Custom datasets (data augmentation, overfitting)
 
 ## Structure
 
@@ -24,6 +24,7 @@ pytorch-learning/
 │   ├── 01_Pytorch_Workflow.ipynb
 │   ├── 02_Pytorch_Neural_Network_Classification.ipynb
 │   ├── 03_Pytorch_Computer_Vision.ipynb
+│   ├── 04_Pytorch_Custom_Datasets.ipynb
 │   └── ...
 └── README.md
 ```
@@ -127,3 +128,13 @@ Flowers102 is known to overfit: 102 classes with only 10 training images each (1
 8. **Train + validation together:** with no validation set left for early stopping, I trained for a fixed 150 epochs, and evaluated once on the test set. Doubling the data gave the final **64.1%**.
 
 What I took away: more data (+17 points) and more capacity (+6) mattered most, while the extra regularization tricks and larger images gave little. Each change should be tested alone and judged by the validation/test gap, not just by train accuracy.
+
+**Chapter 04: custom datasets**
+
+*What I learned*
+
+- Loading my own images instead of a ready-made dataset: using a small subset of Food101 (3 classes, 10% of the images), exploring it with `pathlib` and PIL, and making a prediction on a custom image of my own.
+- Using `ImageFolder` to load images from class folders, and writing my own `Dataset` subclass to replicate it.
+- Resizing and transforming images with `torchvision.transforms` so they all have the same shape.
+- Using `TrivialAugmentWide` for data augmentation.
+- Evaluating different models at the same time: training TinyVGG with and without augmentation and comparing their loss curves and results side by side.
